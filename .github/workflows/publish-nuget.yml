@@ -1,0 +1,172 @@
+name: publish-nuget
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: 'Packages to publish: "all", short name (e.g. DocumentOrientation), full name, or comma-separated list'
+        required: true
+        default: 'all'
+        type: string
+      version:
+        description: 'Optional SemVer override (only allowed for a single package; empty uses Directory.Build.props)'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Pack and upload artifacts without pushing to NuGet.org'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-nuget
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: 1
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Resolve target packages and pack
+        id: pack
+        env:
+          INPUT_PACKAGES: ${{ inputs.packages }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          all_projects=()
+          for proj in src/*/*.csproj; do
+            is_packable="$(dotnet msbuild "$proj" -getProperty:IsPackable | tr -d '\r\n' | tr '[:upper:]' '[:lower:]')"
+            if [[ "$is_packable" == "true" ]]; then
+              all_projects+=("$proj")
+            fi
+          done
+
+          if [ ${#all_projects[@]} -eq 0 ]; then
+            echo "::error::No packable projects found under src/*/*.csproj"
+            exit 1
+          fi
+
+          selected=()
+          trimmed_input="$(echo "$INPUT_PACKAGES" | xargs)"
+          if [[ "${trimmed_input,,}" == "all" ]]; then
+            selected=("${all_projects[@]}")
+          else
+            IFS=',' read -r -a tokens <<< "$trimmed_input"
+            for raw in "${tokens[@]}"; do
+              token="$(echo "$raw" | xargs)"
+              [[ -z "$token" ]] && continue
+              matched=""
+              for proj in "${all_projects[@]}"; do
+                name="$(basename "$proj" .csproj)"
+                short="${name#Sdcb.SimdPaddleOCR.Models.}"
+                if [[ "${name,,}" == "${token,,}" || "${short,,}" == "${token,,}" ]]; then
+                  matched="$proj"
+                  break
+                fi
+              done
+              if [[ -z "$matched" ]]; then
+                available="$(printf '%s\n' "${all_projects[@]}" | xargs -n1 basename -s .csproj | paste -sd ', ' -)"
+                echo "::error::Unknown package '$token'. Available packable packages: $available"
+                exit 1
+              fi
+              selected+=("$matched")
+            done
+          fi
+
+          if [ ${#selected[@]} -eq 0 ]; then
+            echo "::error::No packages selected from input '$INPUT_PACKAGES'"
+            exit 1
+          fi
+
+          version_override="$(echo "$INPUT_VERSION" | xargs)"
+          extra_pack_args=()
+          if [[ -n "$version_override" ]]; then
+            if [ ${#selected[@]} -ne 1 ]; then
+              echo "::error::'version' override can only be used when publishing a single package (selected ${#selected[@]} packages)."
+              exit 1
+            fi
+            if [[ ! "$version_override" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-([0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*))?$ ]]; then
+              echo "::error::Invalid SemVer version '$version_override' (do not include a leading 'v')."
+              exit 1
+            fi
+            extra_pack_args+=("-p:Version=$version_override")
+          fi
+
+          mkdir -p nupkgs
+          {
+            echo "### NuGet Pack Summary (dry_run=${INPUT_DRY_RUN})"
+            echo ""
+            echo "| Package | File | Size |"
+            echo "| --- | --- | ---: |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          for proj in "${selected[@]}"; do
+            echo "Packing $proj ..."
+            dotnet pack "$proj" \
+              -c Release \
+              -o nupkgs \
+              -p:ContinuousIntegrationBuild=true \
+              "${extra_pack_args[@]}"
+          done
+
+          pkgs=(nupkgs/*.nupkg)
+          if [ ${#pkgs[@]} -eq 0 ]; then
+            echo "::error::No .nupkg files produced."
+            exit 1
+          fi
+
+          for pkg in "${pkgs[@]}"; do
+            fname="$(basename "$pkg")"
+            size_mb="$(awk -v b="$(stat -c%s "$pkg")" 'BEGIN { printf "%.2f MB", b / 1048576 }')"
+            echo "| \`${fname%.nupkg}\` | \`$fname\` | $size_mb |" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload NuGet artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: nuget-packages-${{ github.run_number }}
+          path: |
+            nupkgs/*.nupkg
+            nupkgs/*.snupkg
+          retention-days: 14
+
+      - name: NuGet login (Trusted Publishing)
+        if: ${{ !inputs.dry_run }}
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push to NuGet.org
+        if: ${{ !inputs.dry_run }}
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          pkgs=(nupkgs/*.nupkg)
+          for pkg in "${pkgs[@]}"; do
+            echo "Pushing $(basename "$pkg") ..."
+            dotnet nuget push "$pkg" \
+              -s https://api.nuget.org/v3/index.json \
+              -k "$NUGET_API_KEY" \
+              --skip-duplicate
+          done

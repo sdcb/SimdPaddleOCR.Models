@@ -23,8 +23,11 @@ PaddleOcrDocumentOrientationResult o = orientation.Classify(bgr, width, height);
   numerical checks).
 - `tools/`: conversion scripts that reproduce the ONNX files from the official Paddle models.
 - `src/`: one packaging project per model; the ONNX is an embedded resource.
+- `.github/workflows/`: `ci.yml` verifies builds/packs on PRs; `publish-nuget.yml` is a manual
+  `workflow_dispatch` workflow using NuGet Trusted Publishing (`packages=all` or a specific package
+  name, optional `version` override, `dry_run` supported).
 - `build/`: LINQPad scripts to pack (`01-build-packages.linq`) and publish
-  (`02-publish-proget-nuget.linq`) the packages by hand. Versions live in `Directory.Build.props`
+  (`02-publish-proget-nuget.linq`) locally if needed. Versions live in `Directory.Build.props`
   and `build/00-common.linq`.
 
 ## Credits

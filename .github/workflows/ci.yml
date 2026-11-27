@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: 1
+
+jobs:
+  build-and-pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build solution
+        run: dotnet build SimdPaddleOCR.Models.slnx -c Release
+
+      - name: Verify packable projects
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          mkdir -p nupkgs
+          count=0
+          for proj in src/*/*.csproj; do
+            is_packable="$(dotnet msbuild "$proj" -getProperty:IsPackable | tr -d '\r\n' | tr '[:upper:]' '[:lower:]')"
+            if [[ "$is_packable" == "true" ]]; then
+              dotnet pack "$proj" -c Release -o nupkgs --no-build
+              count=$((count + 1))
+            fi
+          done
+          if [ "$count" -eq 0 ]; then
+            echo "::error::No packable projects found."
+            exit 1
+          fi
+          ls -lh nupkgs/
