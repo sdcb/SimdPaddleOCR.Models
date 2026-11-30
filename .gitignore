@@ -6,3 +6,8 @@ build/nupkgs/
 build/nuget.exe
 .tmp-artifacts/
 __pycache__/
+# Official ONNX downloaded by tools/update-models.py and by the build (pinned in models/*/model.props)
+models/*/inference.onnx
+models/*/*.part
+# ...except the one model converted locally (no official ONNX exists to download)
+!models/PP-OCRv4_mobile_seal_det/inference.onnx

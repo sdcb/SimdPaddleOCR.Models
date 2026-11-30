@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- models/eslav_PP-OCRv5_mobile_rec/: resources, download and PaddleModelInfo come from Directory.Build.targets. -->
+    <PaddleModelDir>eslav_PP-OCRv5_mobile_rec</PaddleModelDir>
+  </PropertyGroup>
+</Project>

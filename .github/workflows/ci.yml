@@ -19,8 +19,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Official ONNX files are downloaded by the build from Hugging Face at the revisions pinned in
+      # models/*/model.props (and verified by sha256); cache them per set of pins.
+      - name: Cache downloaded models
+        uses: actions/cache@v4
+        with:
+          path: models/*/inference.onnx
+          key: models-${{ hashFiles('models/*/model.props') }}
+
       - name: Build solution
         run: dotnet build SimdPaddleOCR.Models.slnx -c Release
+
+      # xunit.v3 test projects are executables; dotnet run works with any installed SDK.
+      - name: Verify embedded models
+        run: dotnet run --project test/Sdcb.SimdPaddleOCR.Models.Tests -c Release --no-build
 
       - name: Verify packable projects
         shell: bash

@@ -1,3 +1,8 @@
 * text=auto
 *.onnx binary
 *.png binary
+# Model text assets are embedded byte for byte: keep LF on every platform.
+models/**/*.txt text eol=lf
+models/**/*.yml text eol=lf
+models/**/*.json text eol=lf
+models/**/*.props text eol=lf

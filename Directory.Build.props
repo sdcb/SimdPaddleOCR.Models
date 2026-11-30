@@ -4,6 +4,22 @@
   -->
   <PropertyGroup>
     <SdcbSimdPaddleOCRModelsDocumentOrientationVersion Condition="'$(SdcbSimdPaddleOCRModelsDocumentOrientationVersion)' == ''">1.0.0</SdcbSimdPaddleOCRModelsDocumentOrientationVersion>
+    <SdcbSimdPaddleOCRModelsDocLayoutV3Version Condition="'$(SdcbSimdPaddleOCRModelsDocLayoutV3Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsDocLayoutV3Version>
+    <SdcbSimdPaddleOCRModelsTableClassificationVersion Condition="'$(SdcbSimdPaddleOCRModelsTableClassificationVersion)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsTableClassificationVersion>
+    <SdcbSimdPaddleOCRModelsTableStructureVersion Condition="'$(SdcbSimdPaddleOCRModelsTableStructureVersion)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsTableStructureVersion>
+    <SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion Condition="'$(SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion>
+    <SdcbSimdPaddleOCRModelsSealDetectionVersion Condition="'$(SdcbSimdPaddleOCRModelsSealDetectionVersion)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsSealDetectionVersion>
+    <SdcbSimdPaddleOCRModelsKoreanV5Version Condition="'$(SdcbSimdPaddleOCRModelsKoreanV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsKoreanV5Version>
+    <SdcbSimdPaddleOCRModelsEastSlavicV5Version Condition="'$(SdcbSimdPaddleOCRModelsEastSlavicV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsEastSlavicV5Version>
+    <SdcbSimdPaddleOCRModelsCyrillicV5Version Condition="'$(SdcbSimdPaddleOCRModelsCyrillicV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsCyrillicV5Version>
+    <SdcbSimdPaddleOCRModelsArabicV5Version Condition="'$(SdcbSimdPaddleOCRModelsArabicV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsArabicV5Version>
+    <SdcbSimdPaddleOCRModelsThaiV5Version Condition="'$(SdcbSimdPaddleOCRModelsThaiV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsThaiV5Version>
+    <SdcbSimdPaddleOCRModelsGreekV5Version Condition="'$(SdcbSimdPaddleOCRModelsGreekV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsGreekV5Version>
+    <SdcbSimdPaddleOCRModelsDevanagariV5Version Condition="'$(SdcbSimdPaddleOCRModelsDevanagariV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsDevanagariV5Version>
+    <SdcbSimdPaddleOCRModelsTamilV5Version Condition="'$(SdcbSimdPaddleOCRModelsTamilV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsTamilV5Version>
+    <SdcbSimdPaddleOCRModelsTeluguV5Version Condition="'$(SdcbSimdPaddleOCRModelsTeluguV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsTeluguV5Version>
+    <SdcbSimdPaddleOCRModelsLatinV5Version Condition="'$(SdcbSimdPaddleOCRModelsLatinV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsLatinV5Version>
+    <SdcbSimdPaddleOCRModelsEnglishV5Version Condition="'$(SdcbSimdPaddleOCRModelsEnglishV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsEnglishV5Version>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -27,6 +43,118 @@
     <IsPackable>true</IsPackable>
     <Description>Embedded PP-LCNet_x1_0_doc_ori four-way page orientation (0/90/180/270) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
     <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;DocumentOrientation;PP-LCNet</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.DocLayoutV3'">
+    <Version>$(SdcbSimdPaddleOCRModelsDocLayoutV3Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded PP-DocLayoutV3 document layout analysis (25 region classes, region masks, reading order) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;DocLayoutV3;PP-DocLayoutV3</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.TableClassification'">
+    <Version>$(SdcbSimdPaddleOCRModelsTableClassificationVersion)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded PP-LCNet_x1_0_table_cls table classification (wired / wireless) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;TableClassification;PP-LCNet_x1_0_table_cls</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.TableStructure'">
+    <Version>$(SdcbSimdPaddleOCRModelsTableStructureVersion)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded SLANet_plus table structure recognition (HTML structure tokens + cell boxes) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;TableStructure;SLANet_plus</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.DocumentUnwarping'">
+    <Version>$(SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded UVDoc document image unwarping ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;DocumentUnwarping;UVDoc</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.SealDetection'">
+    <Version>$(SdcbSimdPaddleOCRModelsSealDetectionVersion)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded PP-OCRv4_mobile_seal_det seal (stamp) text detection, polygon output ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;SealDetection;PP-OCRv4_mobile_seal_det</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.KoreanV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsKoreanV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded korean_PP-OCRv5_mobile_rec text recognition for Korean (+ English) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;KoreanV5;korean_PP-OCRv5_mobile_rec</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.EastSlavicV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsEastSlavicV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded eslav_PP-OCRv5_mobile_rec text recognition for East Slavic: Russian, Belarusian, Ukrainian (+ English) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;EastSlavicV5;eslav_PP-OCRv5_mobile_rec</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.CyrillicV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsCyrillicV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded cyrillic_PP-OCRv5_mobile_rec text recognition for Cyrillic-script languages: Russian, Ukrainian, Belarusian, Serbian, Bulgarian, Mongolian, Kazakh, Kyrgyz, Tajik, Macedonian, Tatar and more (+ English) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;CyrillicV5;cyrillic_PP-OCRv5_mobile_rec</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.ArabicV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsArabicV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded arabic_PP-OCRv5_mobile_rec text recognition for Arabic-script languages: Arabic, Persian, Uyghur, Urdu, Pashto, Kurdish, Sindhi, Balochi (+ English) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;ArabicV5;arabic_PP-OCRv5_mobile_rec</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.ThaiV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsThaiV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded th_PP-OCRv5_mobile_rec text recognition for Thai (+ English) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;ThaiV5;th_PP-OCRv5_mobile_rec</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.GreekV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsGreekV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded el_PP-OCRv5_mobile_rec text recognition for Greek (+ English) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;GreekV5;el_PP-OCRv5_mobile_rec</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.DevanagariV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsDevanagariV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded devanagari_PP-OCRv5_mobile_rec text recognition for Devanagari-script languages: Hindi, Marathi, Nepali, Sanskrit and more (+ English) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;DevanagariV5;devanagari_PP-OCRv5_mobile_rec</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.TamilV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsTamilV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded ta_PP-OCRv5_mobile_rec text recognition for Tamil (+ English) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;TamilV5;ta_PP-OCRv5_mobile_rec</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.TeluguV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsTeluguV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded te_PP-OCRv5_mobile_rec text recognition for Telugu (+ English) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;TeluguV5;te_PP-OCRv5_mobile_rec</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.LatinV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsLatinV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded latin_PP-OCRv5_mobile_rec text recognition for about 46 Latin-script languages ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;LatinV5;latin_PP-OCRv5_mobile_rec</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.EnglishV5'">
+    <Version>$(SdcbSimdPaddleOCRModelsEnglishV5Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded en_PP-OCRv5_mobile_rec text recognition for English ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;EnglishV5;en_PP-OCRv5_mobile_rec</PackageTags>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(IsPackable)' == 'true'">

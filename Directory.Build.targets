@@ -1,0 +1,86 @@
+<Project>
+  <!--
+    Shared packaging for model projects that set <PaddleModelDir> (a folder under models/).
+
+    models/<dir>/model.props pins the model (written by tools/update-models.py or
+    tools/convert-seal-det.py). Official models are downloaded at build time from Hugging Face at
+    that revision and verified against the pinned sha256; inference.onnx is git-ignored. A model
+    with an empty PaddleModelHfRepo is committed instead (converted locally, nothing to download).
+
+    Mirror: dotnet build -p:PaddleHfEndpoint=https://hf-mirror.com
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)models\$(PaddleModelDir)\model.props" Condition="'$(PaddleModelDir)' != ''" />
+
+  <PropertyGroup Condition="'$(PaddleModelDir)' != ''">
+    <PaddleModelFolder>$(MSBuildThisFileDirectory)models\$(PaddleModelDir)\</PaddleModelFolder>
+    <PaddleModelOnnx>$(PaddleModelFolder)inference.onnx</PaddleModelOnnx>
+    <PaddleHfEndpoint Condition="'$(PaddleHfEndpoint)' == ''">https://huggingface.co</PaddleHfEndpoint>
+    <PaddleModelHasDictionary Condition="Exists('$(PaddleModelFolder)dict.txt')">true</PaddleModelHasDictionary>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(PaddleModelDir)' != ''">
+    <EmbeddedResource Include="$(PaddleModelOnnx)" LogicalName="$(AssemblyName).$(PaddleModelName).onnx" Link="$(PaddleModelName).onnx" />
+    <EmbeddedResource Include="$(PaddleModelFolder)inference.yml" LogicalName="$(AssemblyName).inference.yml" Link="inference.yml" />
+    <EmbeddedResource Include="$(PaddleModelFolder)dict.txt" Condition="'$(PaddleModelHasDictionary)' == 'true'" LogicalName="$(AssemblyName).dict.txt" Link="dict.txt" />
+    <None Include="README.md" Pack="true" PackagePath="README.md" />
+    <None Include="$(PaddleModelFolder)manifest.json" Pack="true" PackagePath="manifest.json" Link="manifest.json" />
+  </ItemGroup>
+
+  <Target Name="PaddleModelFetch" BeforeTargets="BeforeBuild" Condition="'$(PaddleModelDir)' != ''">
+    <Error Condition="'$(PaddleModelHfRepo)' == '' and !Exists('$(PaddleModelOnnx)')"
+           Text="$(PaddleModelOnnx) is missing. $(PaddleModelName) has no official ONNX to download; it is committed to the repository (see models/$(PaddleModelDir)/manifest.json)." />
+
+    <PropertyGroup>
+      <_PaddleModelNeedsDownload Condition="'$(PaddleModelHfRepo)' != '' and !Exists('$(PaddleModelOnnx)')">true</_PaddleModelNeedsDownload>
+      <_PaddleModelCheckedFile>$(PaddleModelOnnx)</_PaddleModelCheckedFile>
+      <_PaddleModelCheckedFile Condition="'$(_PaddleModelNeedsDownload)' == 'true'">$(PaddleModelOnnx).part</_PaddleModelCheckedFile>
+    </PropertyGroup>
+
+    <Message Importance="high" Condition="'$(_PaddleModelNeedsDownload)' == 'true'"
+             Text="Downloading $(PaddleModelHfRepo)@$(PaddleModelHfRevision)/inference.onnx" />
+    <Delete Files="$(PaddleModelOnnx).part" Condition="'$(_PaddleModelNeedsDownload)' == 'true'" />
+    <DownloadFile Condition="'$(_PaddleModelNeedsDownload)' == 'true'"
+                  SourceUrl="$(PaddleHfEndpoint)/$(PaddleModelHfRepo)/resolve/$(PaddleModelHfRevision)/inference.onnx"
+                  DestinationFolder="$(PaddleModelFolder)" DestinationFileName="inference.onnx.part" Retries="3" RetryDelayMilliseconds="5000" />
+
+    <GetFileHash Files="$(_PaddleModelCheckedFile)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Hash" PropertyName="_PaddleModelActualSha256" />
+    </GetFileHash>
+    <PropertyGroup>
+      <_PaddleModelHashOk Condition="'$(_PaddleModelActualSha256.ToLowerInvariant())' == '$(PaddleModelSha256.ToLowerInvariant())'">true</_PaddleModelHashOk>
+    </PropertyGroup>
+    <Delete Files="$(PaddleModelOnnx).part" Condition="'$(_PaddleModelHashOk)' != 'true'" />
+    <Error Condition="'$(_PaddleModelHashOk)' != 'true' and '$(_PaddleModelNeedsDownload)' == 'true'"
+           Text="Downloaded $(PaddleModelHfRepo)@$(PaddleModelHfRevision)/inference.onnx has sha256 $(_PaddleModelActualSha256), expected $(PaddleModelSha256)." />
+    <Error Condition="'$(_PaddleModelHashOk)' != 'true' and '$(_PaddleModelNeedsDownload)' != 'true'"
+           Text="$(PaddleModelOnnx) has sha256 $(_PaddleModelActualSha256), expected $(PaddleModelSha256) (models/$(PaddleModelDir)/model.props). Delete it to download the pinned file again." />
+    <Move Condition="'$(_PaddleModelNeedsDownload)' == 'true'" SourceFiles="$(PaddleModelOnnx).part" DestinationFiles="$(PaddleModelOnnx)" />
+  </Target>
+
+  <!-- Name / source constants for the public model class, generated from model.props so the pinned
+       revision lives in one place. -->
+  <Target Name="PaddleModelInfo" BeforeTargets="BeforeCompile" Condition="'$(PaddleModelDir)' != ''">
+    <PropertyGroup>
+      <_PaddleModelInfoFile>$(IntermediateOutputPath)PaddleModelInfo.g.cs</_PaddleModelInfoFile>
+      <_PaddleModelSourceRepository>https://huggingface.co/$(PaddleModelHfRepo)</_PaddleModelSourceRepository>
+      <_PaddleModelSourceRepository Condition="'$(PaddleModelHfRepo)' == ''">https://huggingface.co/PaddlePaddle/$(PaddleModelName)</_PaddleModelSourceRepository>
+    </PropertyGroup>
+    <ItemGroup>
+      <_PaddleModelInfoLine Include="// &lt;auto-generated/&gt; from models/$(PaddleModelDir)/model.props" />
+      <_PaddleModelInfoLine Include="namespace $(RootNamespace)%3B" />
+      <_PaddleModelInfoLine Include="internal static class PaddleModelInfo" />
+      <_PaddleModelInfoLine Include="{" />
+      <_PaddleModelInfoLine Include="    public const string Name = &quot;$(PaddleModelName)&quot;%3B" />
+      <_PaddleModelInfoLine Include="    public const string SourceRepository = &quot;$(_PaddleModelSourceRepository)&quot;%3B" />
+      <_PaddleModelInfoLine Include="    public const string SourceRevision = &quot;$(PaddleModelHfRevision)&quot;%3B" />
+      <_PaddleModelInfoLine Include="    public const string Sha256 = &quot;$(PaddleModelSha256)&quot;%3B" />
+      <_PaddleModelInfoLine Include="    public const string ResourcePrefix = &quot;$(AssemblyName).&quot;%3B" />
+      <_PaddleModelInfoLine Include="}" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(_PaddleModelInfoFile)" Lines="@(_PaddleModelInfoLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(_PaddleModelInfoFile)" />
+      <FileWrites Include="$(_PaddleModelInfoFile)" />
+    </ItemGroup>
+  </Target>
+</Project>
