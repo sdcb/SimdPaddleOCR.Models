@@ -17,10 +17,9 @@ using var orientation = new PaddleOcrDocumentOrientationClassifier(DocumentOrien
 PaddleOcrDocumentOrientationResult o = orientation.Classify(bgr, width, height);
 ```
 
-### 3.0 previews
+### 3.0 models
 
-Packaged for Sdcb.SimdPaddleOCR 3.0; the inference APIs in Sdcb.SimdPaddleOCR are not released yet,
-so these stay `1.0.0-preview.*` until they are. Each exposes `OpenRead()` (ONNX) and
+Packaged for Sdcb.SimdPaddleOCR 3.0 (the inference entry points ship in Sdcb.SimdPaddleOCR 3.0). Each exposes `OpenRead()` (ONNX) and
 `OpenInferenceConfig()` (`inference.yml`), plus `OpenDictionary()` / `ReadDictionary()` or `Labels`
 where the model has them.
 

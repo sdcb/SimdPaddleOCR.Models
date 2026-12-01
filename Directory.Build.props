@@ -4,22 +4,22 @@
   -->
   <PropertyGroup>
     <SdcbSimdPaddleOCRModelsDocumentOrientationVersion Condition="'$(SdcbSimdPaddleOCRModelsDocumentOrientationVersion)' == ''">1.0.0</SdcbSimdPaddleOCRModelsDocumentOrientationVersion>
-    <SdcbSimdPaddleOCRModelsDocLayoutV3Version Condition="'$(SdcbSimdPaddleOCRModelsDocLayoutV3Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsDocLayoutV3Version>
-    <SdcbSimdPaddleOCRModelsTableClassificationVersion Condition="'$(SdcbSimdPaddleOCRModelsTableClassificationVersion)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsTableClassificationVersion>
-    <SdcbSimdPaddleOCRModelsTableStructureVersion Condition="'$(SdcbSimdPaddleOCRModelsTableStructureVersion)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsTableStructureVersion>
-    <SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion Condition="'$(SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion>
-    <SdcbSimdPaddleOCRModelsSealDetectionVersion Condition="'$(SdcbSimdPaddleOCRModelsSealDetectionVersion)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsSealDetectionVersion>
-    <SdcbSimdPaddleOCRModelsKoreanV5Version Condition="'$(SdcbSimdPaddleOCRModelsKoreanV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsKoreanV5Version>
-    <SdcbSimdPaddleOCRModelsEastSlavicV5Version Condition="'$(SdcbSimdPaddleOCRModelsEastSlavicV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsEastSlavicV5Version>
-    <SdcbSimdPaddleOCRModelsCyrillicV5Version Condition="'$(SdcbSimdPaddleOCRModelsCyrillicV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsCyrillicV5Version>
-    <SdcbSimdPaddleOCRModelsArabicV5Version Condition="'$(SdcbSimdPaddleOCRModelsArabicV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsArabicV5Version>
-    <SdcbSimdPaddleOCRModelsThaiV5Version Condition="'$(SdcbSimdPaddleOCRModelsThaiV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsThaiV5Version>
-    <SdcbSimdPaddleOCRModelsGreekV5Version Condition="'$(SdcbSimdPaddleOCRModelsGreekV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsGreekV5Version>
-    <SdcbSimdPaddleOCRModelsDevanagariV5Version Condition="'$(SdcbSimdPaddleOCRModelsDevanagariV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsDevanagariV5Version>
-    <SdcbSimdPaddleOCRModelsTamilV5Version Condition="'$(SdcbSimdPaddleOCRModelsTamilV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsTamilV5Version>
-    <SdcbSimdPaddleOCRModelsTeluguV5Version Condition="'$(SdcbSimdPaddleOCRModelsTeluguV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsTeluguV5Version>
-    <SdcbSimdPaddleOCRModelsLatinV5Version Condition="'$(SdcbSimdPaddleOCRModelsLatinV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsLatinV5Version>
-    <SdcbSimdPaddleOCRModelsEnglishV5Version Condition="'$(SdcbSimdPaddleOCRModelsEnglishV5Version)' == ''">1.0.0-preview.1</SdcbSimdPaddleOCRModelsEnglishV5Version>
+    <SdcbSimdPaddleOCRModelsDocLayoutV3Version Condition="'$(SdcbSimdPaddleOCRModelsDocLayoutV3Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsDocLayoutV3Version>
+    <SdcbSimdPaddleOCRModelsTableClassificationVersion Condition="'$(SdcbSimdPaddleOCRModelsTableClassificationVersion)' == ''">1.0.0</SdcbSimdPaddleOCRModelsTableClassificationVersion>
+    <SdcbSimdPaddleOCRModelsTableStructureVersion Condition="'$(SdcbSimdPaddleOCRModelsTableStructureVersion)' == ''">1.0.0</SdcbSimdPaddleOCRModelsTableStructureVersion>
+    <SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion Condition="'$(SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion)' == ''">1.0.0</SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion>
+    <SdcbSimdPaddleOCRModelsSealDetectionVersion Condition="'$(SdcbSimdPaddleOCRModelsSealDetectionVersion)' == ''">1.0.0</SdcbSimdPaddleOCRModelsSealDetectionVersion>
+    <SdcbSimdPaddleOCRModelsKoreanV5Version Condition="'$(SdcbSimdPaddleOCRModelsKoreanV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsKoreanV5Version>
+    <SdcbSimdPaddleOCRModelsEastSlavicV5Version Condition="'$(SdcbSimdPaddleOCRModelsEastSlavicV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsEastSlavicV5Version>
+    <SdcbSimdPaddleOCRModelsCyrillicV5Version Condition="'$(SdcbSimdPaddleOCRModelsCyrillicV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsCyrillicV5Version>
+    <SdcbSimdPaddleOCRModelsArabicV5Version Condition="'$(SdcbSimdPaddleOCRModelsArabicV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsArabicV5Version>
+    <SdcbSimdPaddleOCRModelsThaiV5Version Condition="'$(SdcbSimdPaddleOCRModelsThaiV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsThaiV5Version>
+    <SdcbSimdPaddleOCRModelsGreekV5Version Condition="'$(SdcbSimdPaddleOCRModelsGreekV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsGreekV5Version>
+    <SdcbSimdPaddleOCRModelsDevanagariV5Version Condition="'$(SdcbSimdPaddleOCRModelsDevanagariV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsDevanagariV5Version>
+    <SdcbSimdPaddleOCRModelsTamilV5Version Condition="'$(SdcbSimdPaddleOCRModelsTamilV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsTamilV5Version>
+    <SdcbSimdPaddleOCRModelsTeluguV5Version Condition="'$(SdcbSimdPaddleOCRModelsTeluguV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsTeluguV5Version>
+    <SdcbSimdPaddleOCRModelsLatinV5Version Condition="'$(SdcbSimdPaddleOCRModelsLatinV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsLatinV5Version>
+    <SdcbSimdPaddleOCRModelsEnglishV5Version Condition="'$(SdcbSimdPaddleOCRModelsEnglishV5Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsEnglishV5Version>
   </PropertyGroup>
 
   <PropertyGroup>
