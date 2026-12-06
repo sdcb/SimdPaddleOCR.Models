@@ -26,6 +26,7 @@ where the model has them.
 | Package | Model | ONNX | Source | Issue |
 | --- | --- | ---: | --- | --- |
 | `Sdcb.SimdPaddleOCR.Models.DocLayoutV3` | `PP-DocLayoutV3`, layout analysis, 25 region classes + reading order | 124.5 MB | official ONNX | [#43](https://github.com/sdcb/SimdPaddleOCR/issues/43) |
+| `Sdcb.SimdPaddleOCR.Models.DocLayoutV4` | `PP-DocLayoutV4`, layout analysis, 25 region classes as quadrilaterals + reading order + page deformation | 130.5 MB | official ONNX | |
 | `Sdcb.SimdPaddleOCR.Models.TableClassification` | `PP-LCNet_x1_0_table_cls`, wired / wireless table classification | 6.5 MB | official ONNX | [#45](https://github.com/sdcb/SimdPaddleOCR/issues/45) |
 | `Sdcb.SimdPaddleOCR.Models.TableStructure` | `SLANet_plus`, table structure (HTML tokens + cell boxes) | 7.4 MB | official ONNX | [#46](https://github.com/sdcb/SimdPaddleOCR/issues/46) |
 | `Sdcb.SimdPaddleOCR.Models.DocumentUnwarping` | `UVDoc`, document unwarping | 30.2 MB | official ONNX | [#47](https://github.com/sdcb/SimdPaddleOCR/issues/47) |

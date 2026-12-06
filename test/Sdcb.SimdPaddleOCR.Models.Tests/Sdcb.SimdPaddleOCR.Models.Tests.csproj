@@ -16,6 +16,7 @@
     <ProjectReference Include="..\..\src\Sdcb.SimdPaddleOCR.Models.CyrillicV5\Sdcb.SimdPaddleOCR.Models.CyrillicV5.csproj" />
     <ProjectReference Include="..\..\src\Sdcb.SimdPaddleOCR.Models.DevanagariV5\Sdcb.SimdPaddleOCR.Models.DevanagariV5.csproj" />
     <ProjectReference Include="..\..\src\Sdcb.SimdPaddleOCR.Models.DocLayoutV3\Sdcb.SimdPaddleOCR.Models.DocLayoutV3.csproj" />
+    <ProjectReference Include="..\..\src\Sdcb.SimdPaddleOCR.Models.DocLayoutV4\Sdcb.SimdPaddleOCR.Models.DocLayoutV4.csproj" />
     <ProjectReference Include="..\..\src\Sdcb.SimdPaddleOCR.Models.DocumentUnwarping\Sdcb.SimdPaddleOCR.Models.DocumentUnwarping.csproj" />
     <ProjectReference Include="..\..\src\Sdcb.SimdPaddleOCR.Models.EastSlavicV5\Sdcb.SimdPaddleOCR.Models.EastSlavicV5.csproj" />
     <ProjectReference Include="..\..\src\Sdcb.SimdPaddleOCR.Models.EnglishV5\Sdcb.SimdPaddleOCR.Models.EnglishV5.csproj" />

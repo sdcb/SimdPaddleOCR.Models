@@ -27,6 +27,7 @@ static ProjectVersion[] Projects =
 {
 	new("Sdcb.SimdPaddleOCR.Models.DocumentOrientation", "1.0.0"),
 	new("Sdcb.SimdPaddleOCR.Models.DocLayoutV3", "1.0.1"),
+	new("Sdcb.SimdPaddleOCR.Models.DocLayoutV4", "1.0.0"),
 	new("Sdcb.SimdPaddleOCR.Models.TableClassification", "1.0.1"),
 	new("Sdcb.SimdPaddleOCR.Models.TableStructure", "1.0.1"),
 	new("Sdcb.SimdPaddleOCR.Models.DocumentUnwarping", "1.0.1"),

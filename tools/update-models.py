@@ -40,6 +40,7 @@ ORG = "PaddlePaddle"
 # name -> (kind, seeded ONNX Runtime smoke input shapes). Kinds: layout, cls, table, uvdoc, rec.
 MODELS = {
     "PP-DocLayoutV3": ("layout", {"image": [1, 3, 800, 800]}),
+    "PP-DocLayoutV4": ("layout", {"image": [1, 3, 800, 800]}),
     "PP-LCNet_x1_0_table_cls": ("cls", {"x": [1, 3, 224, 224]}),
     "SLANet_plus": ("table", {"x": [1, 3, 488, 488]}),
     "UVDoc": ("uvdoc", {"image": [1, 3, 256, 192]}),

@@ -5,6 +5,7 @@
   <PropertyGroup>
     <SdcbSimdPaddleOCRModelsDocumentOrientationVersion Condition="'$(SdcbSimdPaddleOCRModelsDocumentOrientationVersion)' == ''">1.0.0</SdcbSimdPaddleOCRModelsDocumentOrientationVersion>
     <SdcbSimdPaddleOCRModelsDocLayoutV3Version Condition="'$(SdcbSimdPaddleOCRModelsDocLayoutV3Version)' == ''">1.0.1</SdcbSimdPaddleOCRModelsDocLayoutV3Version>
+    <SdcbSimdPaddleOCRModelsDocLayoutV4Version Condition="'$(SdcbSimdPaddleOCRModelsDocLayoutV4Version)' == ''">1.0.0</SdcbSimdPaddleOCRModelsDocLayoutV4Version>
     <SdcbSimdPaddleOCRModelsTableClassificationVersion Condition="'$(SdcbSimdPaddleOCRModelsTableClassificationVersion)' == ''">1.0.1</SdcbSimdPaddleOCRModelsTableClassificationVersion>
     <SdcbSimdPaddleOCRModelsTableStructureVersion Condition="'$(SdcbSimdPaddleOCRModelsTableStructureVersion)' == ''">1.0.1</SdcbSimdPaddleOCRModelsTableStructureVersion>
     <SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion Condition="'$(SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion)' == ''">1.0.1</SdcbSimdPaddleOCRModelsDocumentUnwarpingVersion>
@@ -50,6 +51,13 @@
     <IsPackable>true</IsPackable>
     <Description>Embedded PP-DocLayoutV3 document layout analysis (25 region classes, region masks, reading order) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
     <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;DocLayoutV3;PP-DocLayoutV3</PackageTags>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.DocLayoutV4'">
+    <Version>$(SdcbSimdPaddleOCRModelsDocLayoutV4Version)</Version>
+    <IsPackable>true</IsPackable>
+    <Description>Embedded PP-DocLayoutV4 document layout analysis (25 region classes, quadrilateral regions, reading order, page deformation) ONNX model for Sdcb.SimdPaddleOCR. netstandard2.0, no dependencies, exposes the model as a Stream.</Description>
+    <PackageTags>Sdcb;AI;OCR;PaddleOCR;SimdPaddleOCR;DocLayoutV4;PP-DocLayoutV4</PackageTags>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Sdcb.SimdPaddleOCR.Models.TableClassification'">

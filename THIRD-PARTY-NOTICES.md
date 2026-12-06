@@ -21,6 +21,15 @@ Pinned revision, source hashes, converter versions and numerical comparisons are
 
 Official ONNX export, embedded byte for byte; `inference.yml` verbatim. Hashes and checks: `models/PP-DocLayoutV3/manifest.json`.
 
+## PP-DocLayoutV4
+
+- Source: <https://huggingface.co/PaddlePaddle/PP-DocLayoutV4_onnx>, revision
+  `70eac53301e3c064b848e7c9ec89b30a6f8d65ff`
+- Publisher: PaddlePaddle (PaddleOCR / PaddleX)
+- License: Apache-2.0
+
+Official ONNX export, embedded byte for byte; `inference.yml` verbatim. Hashes and checks: `models/PP-DocLayoutV4/manifest.json`.
+
 ## PP-LCNet_x1_0_table_cls
 
 - Source: <https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_table_cls_onnx>, revision

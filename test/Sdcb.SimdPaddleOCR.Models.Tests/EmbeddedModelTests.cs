@@ -17,6 +17,7 @@ public class EmbeddedModelTests
         typeof(Sdcb.SimdPaddleOCR.Models.CyrillicV5.CyrillicV5Model),
         typeof(Sdcb.SimdPaddleOCR.Models.DevanagariV5.DevanagariV5Model),
         typeof(Sdcb.SimdPaddleOCR.Models.DocLayoutV3.DocLayoutV3Model),
+        typeof(Sdcb.SimdPaddleOCR.Models.DocLayoutV4.DocLayoutV4Model),
         typeof(Sdcb.SimdPaddleOCR.Models.DocumentUnwarping.DocumentUnwarpingModel),
         typeof(Sdcb.SimdPaddleOCR.Models.EastSlavicV5.EastSlavicV5Model),
         typeof(Sdcb.SimdPaddleOCR.Models.EnglishV5.EnglishV5Model),
