@@ -1,7 +1,6 @@
 # Sdcb.SimdPaddleOCR.Models.TableClassification
 
-> **Preview.** Packaged for Sdcb.SimdPaddleOCR 3.0 (sdcb/SimdPaddleOCR#45); the inference API in
-> Sdcb.SimdPaddleOCR is not released yet.
+Model files for [Sdcb.SimdPaddleOCR](https://github.com/sdcb/SimdPaddleOCR) 3.0 and later; run it with `PaddleOcrTableClassifier` (usage in the Sdcb.SimdPaddleOCR README).
 
 Embedded **PP-LCNet_x1_0_table_cls** (6.5 MB): table classification: wired (ruled) vs wireless (unruled) tables.
 netstandard2.0, no dependencies; the package only exposes the model files as `Stream`s.

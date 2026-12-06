@@ -1,7 +1,6 @@
 # Sdcb.SimdPaddleOCR.Models.DocumentUnwarping
 
-> **Preview.** Packaged for Sdcb.SimdPaddleOCR 3.0 (sdcb/SimdPaddleOCR#47); the inference API in
-> Sdcb.SimdPaddleOCR is not released yet.
+Model files for [Sdcb.SimdPaddleOCR](https://github.com/sdcb/SimdPaddleOCR) 3.0 and later; run it with `PaddleOcrDocumentUnwarper` (usage in the Sdcb.SimdPaddleOCR README).
 
 Embedded **UVDoc** (30.2 MB): document image unwarping: flattens curved, folded or perspective-distorted photos of pages.
 netstandard2.0, no dependencies; the package only exposes the model files as `Stream`s.

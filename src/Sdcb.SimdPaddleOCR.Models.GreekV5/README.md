@@ -1,7 +1,6 @@
 # Sdcb.SimdPaddleOCR.Models.GreekV5
 
-> **Preview.** Packaged for Sdcb.SimdPaddleOCR 3.0 (sdcb/SimdPaddleOCR#44); the inference API in
-> Sdcb.SimdPaddleOCR is not released yet.
+Model files for [Sdcb.SimdPaddleOCR](https://github.com/sdcb/SimdPaddleOCR) 3.0 and later; run it with `PaddleOcrRecognizer` (usage in the Sdcb.SimdPaddleOCR README).
 
 Embedded **el_PP-OCRv5_mobile_rec** (7.4 MB): PP-OCRv5 mobile text-line recognition (CTC) for Greek (+ English).
 netstandard2.0, no dependencies; the package only exposes the model files as `Stream`s.

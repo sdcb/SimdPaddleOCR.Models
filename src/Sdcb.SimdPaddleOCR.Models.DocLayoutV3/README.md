@@ -1,7 +1,6 @@
 # Sdcb.SimdPaddleOCR.Models.DocLayoutV3
 
-> **Preview.** Packaged for Sdcb.SimdPaddleOCR 3.0 (sdcb/SimdPaddleOCR#43); the inference API in
-> Sdcb.SimdPaddleOCR is not released yet.
+Model files for [Sdcb.SimdPaddleOCR](https://github.com/sdcb/SimdPaddleOCR) 3.0 and later; run it with `PaddleOcrLayoutDetector` (usage in the Sdcb.SimdPaddleOCR README).
 
 Embedded **PP-DocLayoutV3** (124.5 MB): document layout analysis: 25 region classes (text, title, table, image, formula, seal, ...), boxes with per-region masks, and reading order.
 netstandard2.0, no dependencies; the package only exposes the model files as `Stream`s.
